@@ -5,10 +5,14 @@ public class BladeTouch : MonoBehaviour
     public TrailRenderer bladeTrail;
 
     private float zOffset = 10f;
+
+    private Collider2D bladeCollider;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         bladeTrail.emitting = false;
+        bladeCollider = GetComponent<Collider2D>();
+        bladeCollider.enabled = false; // Inizialmente disattiviamo il collider per non tagliare quando non serve
     }
 
     // Update is called once per frame
@@ -54,6 +58,7 @@ public class BladeTouch : MonoBehaviour
         bladeTrail.Clear(); // Pulisce linee vecchie rimaste a schermo
         bladeTrail.emitting = true;
         UpdateCutting(touchPos);
+        bladeCollider.enabled = true; // Attiva il collider per iniziare a tagliare
     }
 
     void UpdateCutting(Vector2 touchPos)
@@ -69,5 +74,6 @@ public class BladeTouch : MonoBehaviour
     {
         // Quando alziamo il dito, smettiamo di disegnare la scia
         bladeTrail.emitting = false;
+        bladeCollider.enabled = false; // Disattiva il collider per non tagliare quando non serve
     }
 }
